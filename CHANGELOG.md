@@ -4,7 +4,10 @@ Every notable change of this add-on. Format:
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions:
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-28
+
+The first version. Tried in Blender 5.3.1 on macOS (Apple Silicon); its tests also
+pass on Linux without the window. Not tried on Windows.
 
 ### Added
 

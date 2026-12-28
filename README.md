@@ -11,8 +11,11 @@ By Julien Bayle, [PRISM](https://www.prism.cnrs.fr/). GPL-3.0-or-later, copyrigh
 
 ## Install
 
-In Blender, **Edit > Preferences > Get Extensions**, the arrow at the top
-right, **Install from Disk**, and pick `oscquery-<version>.zip`.
+Blender 4.2 or later. Download `oscquery-<version>.zip` from the releases of this
+repository and leave it zipped. In Blender, **Edit > Preferences > Get
+Extensions**, the arrow at the top right, **Install from Disk**, and pick it.
+
+Tried in Blender 5.3.1 on macOS (Apple Silicon). Not tried on Windows.
 
 ## First steps
 
