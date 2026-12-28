@@ -1,0 +1,34 @@
+version = 1
+
+# Files without a header, and the packages of others that the add-on carries, as published.
+[[annotations]]
+path = ["**/*.md", ".gitignore", "LICENSE", "images/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 CNRS"
+SPDX-FileContributor = "Julien Bayle, PRISM <https://www.prism.cnrs.fr/>"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = ["oscquery/wheels/prism_oscquery-*.whl"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 CNRS"
+SPDX-FileContributor = "Julien Bayle, PRISM <https://www.prism.cnrs.fr/>"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["oscquery/wheels/ifaddr-*.whl"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2014 Stefan C. Mueller"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["oscquery/wheels/websockets-*.whl"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Aymeric Augustin and contributors"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = ["oscquery/wheels/zeroconf-*.whl"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Paul Scott-Murphy, William McBrine, Jakub Stasiak and contributors"
+SPDX-License-Identifier = "LGPL-2.1-or-later"

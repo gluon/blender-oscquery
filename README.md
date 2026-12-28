@@ -1,93 +1,84 @@
-# prism-oscquery-blender
+# OSCQuery for Blender
 
-Blender properties over OSCQuery, an add-on
+Control and read Blender properties live, from any program that speaks
+[OSCQuery](https://github.com/Vidvox/OSCQueryProposal). Right-click a
+property, choose **Expose over OSCQuery**, press **Start**: clients see its
+address, type, range and value, change it, and follow it as it moves.
 
-## Getting started
+By Julien Bayle, [PRISM](https://www.prism.cnrs.fr/). GPL-3.0-or-later, copyright CNRS.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+![The OSCQuery tab beside the 3D view, with the properties of a cube](images/blender.png)
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Install
 
-## Add your files
+In Blender, **Edit > Preferences > Get Extensions**, the arrow at the top
+right, **Install from Disk**, and pick `oscquery-<version>.zip`.
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## First steps
 
-```
-cd existing_repo
-git remote add origin https://gitlab.prism.cnrs.fr/labo/outils/prism-oscquery-blender.git
-git branch -M main
-git push -uf origin main
-```
+1. Select the default cube. In the Object properties, right-click **Location X**
+   and choose **Expose All over OSCQuery**.
+2. In the 3D viewport, press N, open the **OSCQuery** tab and press **Start**.
+3. Open `http://localhost:7130` in a browser: the cube's location is there.
+   Any OSCQuery client, given `localhost:7130`, can now move the cube.
 
-## Integrate with your tools
+Clients of this computer find it by its name, `blender`.
 
-* [Set up project integrations](https://gitlab.prism.cnrs.fr/labo/outils/prism-oscquery-blender/-/settings/integrations)
+**Reach** is *This Computer* by default. *Local Network* lets every device of
+the network find it, read and change what you exposed; it needs **Allow Online
+Access** in the preferences.
 
-## Collaborate with your team
+## What is published
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+| Blender | OSCQuery |
+|---|---|
+| float, integer, vector of 2 to 4 | `f` or `i`, one per component, with a range |
+| colour | `fff` or `ffff`, with `EXTENDED_TYPE` |
+| boolean | `T` or `F` |
+| text | `s` |
+| menu | `s`, its choices in `RANGE` |
+| custom property | the same, from its value |
 
-## Test and Deploy
+- The range is the one Blender shows. Where Blender has none (a location), it
+  is -10 to 10: change it under the list. It guides clients and limits nothing.
+- Angles are in radians, as in Blender's Python.
+- With **Auto Keying** on, each value received leaves a keyframe.
+- Renaming an object keeps its address. The list is saved with the file.
+- A property with a driver, or animated during playback, returns to its own value.
 
-Use the built-in continuous integration in GitLab.
+## Web pages
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+A page of another site, open in a browser of your computer or of its network,
+neither reads nor changes anything: it is refused. Programs, and pages of this
+computer and of its local network, are answered. There is no password: with
+*Local Network*, every device of the network can write.
 
-***
+## Limits
 
-# Editing this README
+- Opening a file never starts the server, by design.
+- Values received during a render are applied when it ends.
+- Matrices, pointers, multiple-choice menus and vectors of booleans as a whole
+  are not published; the components of a boolean vector are, one by one.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## Tests
 
-## Suggestions for a good README
+`pip install bpy`, then `python tests/test_addon.py`: Blender without its
+window, and two OSCQuery clients on real sockets.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+To make the zip: `blender --command extension build --source-dir oscquery`.
 
-## Name
-Choose a self-explaining name for your project.
+## Dependencies
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Carried in `oscquery/wheels`, as published, with nothing to install:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+| Package | Version | Licence |
+|---|---|---|
+| prism-oscquery | 0.7.0 | MIT |
+| websockets | 17.4 | BSD-3-Clause |
+| zeroconf | 0.154.0 | LGPL-2.1-or-later |
+| ifaddr | 0.2.0 | MIT |
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+GPL-3.0-or-later, as Blender itself: see [LICENSE](LICENSE). Copyright 2026
+CNRS. Author: Julien Bayle, [PRISM](https://www.prism.cnrs.fr/).
