@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 CNRS
+# SPDX-FileContributor: Julien Bayle, PRISM <https://www.prism.cnrs.fr/>
+# SPDX-License-Identifier: GPL-3.0-or-later
+schema_version = "1.0.0"
+id = "oscquery"
+version = "0.1.0"
+name = "OSCQuery"
+tagline = "Control and read Blender properties live over OSCQuery"
+maintainer = "Julien Bayle, PRISM <bayle@prism.cnrs.fr>"
+type = "add-on"
+website = "https://www.prism.cnrs.fr/"
+tags = ["Animation", "System"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 CNRS"]
+wheels = [
+  "./wheels/ifaddr-0.2.0-py3-none-any.whl",
+  "./wheels/prism_oscquery-0.7.0-py3-none-any.whl",
+  "./wheels/websockets-17.4-py3-none-any.whl",
+  "./wheels/zeroconf-0.154.0-py3-none-any.whl",
+]
+
+[permissions]
+network = "Serve the exposed properties to OSCQuery clients"
