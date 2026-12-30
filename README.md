@@ -76,7 +76,7 @@ Carried in `oscquery/wheels`, as published, with nothing to install:
 
 | Package | Version | Licence |
 |---|---|---|
-| prism-oscquery | 0.7.0 | MIT |
+| prism-oscquery | 0.7.3 | MIT |
 | websockets | 17.4 | BSD-3-Clause |
 | zeroconf | 0.154.0 | LGPL-2.1-or-later |
 | ifaddr | 0.2.0 | MIT |
