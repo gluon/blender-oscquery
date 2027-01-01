@@ -4,6 +4,14 @@ Every notable change of this add-on. Format:
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions:
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2027-01-01
+
+### Changed
+
+- The core is prism-oscquery 0.8.0. What it adds is for functions and impulses,
+  which the add-on does not publish: its tree, its values and its bundles are the
+  same. `HOST_INFO` declares one more extension, `LISTEN_CALLS`.
+
 ## [0.1.1] - 2026-12-30
 
 ### Changed

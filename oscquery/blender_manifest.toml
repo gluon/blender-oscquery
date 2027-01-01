@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 schema_version = "1.0.0"
 id = "oscquery"
-version = "0.1.1"
+version = "0.1.2"
 name = "OSCQuery"
 tagline = "Control and read Blender properties live over OSCQuery"
 maintainer = "Julien Bayle, PRISM <bayle@prism.cnrs.fr>"
@@ -15,7 +15,7 @@ license = ["SPDX:GPL-3.0-or-later"]
 copyright = ["2026 CNRS"]
 wheels = [
   "./wheels/ifaddr-0.2.0-py3-none-any.whl",
-  "./wheels/prism_oscquery-0.7.3-py3-none-any.whl",
+  "./wheels/prism_oscquery-0.8.0-py3-none-any.whl",
   "./wheels/websockets-17.4-py3-none-any.whl",
   "./wheels/zeroconf-0.154.0-py3-none-any.whl",
 ]
